@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFG Création - 3D Printing & IT Solutions</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #a855f7;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        
+        // Translations
+        const translations = {
+            en: {
+                nav: {
+                    home: 'Home',
+                    services3d: '3D Services',
+                    it: 'IT Services',
+                    contact: 'Contact'
+                },
+                hero: {
+                    title: 'AFG Création',
+                    subtitle: 'Your Partner in Innovation',
+                    description: 'We bring your ideas to life with cutting-edge 3D printing technology and expert IT solutions'
+                },
+                services: {
+                    title: 'Our Services',
+                    subtitle: 'Comprehensive solutions for all your creative and technical needs',
+                    cards: [
+                        {
+                            title: '3D Printing & Modeling',
+                            desc: 'Custom 3D printed products, professional modeling services, and seasonal collections',
+                            icon: '🖨️',
+                            link: '3d-website-html.html',
+                            features: ['Custom Products', 'Professional Modeling', 'Seasonal Collections', 'Product Galleries']
+                        },
+                        {
+                            title: 'IT Services',
+                            desc: 'Expert technology consultation, system integration, and custom computer builds',
+                            icon: '💻',
+                            link: 'it-services.html',
+                            features: ['Business Analysis', 'System Integration', 'IT Consultation', 'Custom Builds']
+                        }
+                    ]
+                },
+                about: {
+                    title: 'Why Choose AFG Création?',
+                    points: [
+                        { icon: '⚡', title: 'Fast & Reliable', desc: 'Quick turnaround times without compromising quality' },
+                        { icon: '🎨', title: 'Creative Solutions', desc: 'Innovative approaches to bring your vision to life' },
+                        { icon: '🔧', title: 'Expert Team', desc: 'Skilled professionals in 3D design and IT technology' },
+                        { icon: '💎', title: 'Quality Focused', desc: 'Premium materials and cutting-edge technology' }
+                    ]
+                },
+                cta: {
+                    title: 'Ready to Get Started?',
+                    subtitle: 'Let\'s discuss your project and bring your ideas to reality',
+                    btn: 'Contact Us'
+                },
+                contact: {
+                    title: 'Get in Touch',
+                    subtitle: 'Have a project in mind? We\'d love to hear from you!',
+                    form: {
+                        name: 'Your Name',
+                        email: 'Email Address',
+                        service: 'Select Service',
+                        services: ['3D Printing', '3D Modeling', 'IT Consultation', 'Computer Build', 'Other'],
+                        message: 'Tell us about your project...',
+                        btn: 'Send Message'
+                    }
+                },
+                footer: {
+                    copyright: '© 2026 AFG Création. All rights reserved.',
+                    tagline: 'Transforming ideas into reality through innovation and technology'
+                }
+            },
+            fr: {
+                nav: {
+                    home: 'Accueil',
+                    services3d: 'Services 3D',
+                    it: 'Services TI',
+                    contact: 'Contact'
+                },
+                hero: {
+                    title: 'AFG Création',
+                    subtitle: 'Votre Partenaire en Innovation',
+                    description: 'Nous donnons vie à vos idées avec une technologie d\'impression 3D de pointe et des solutions informatiques expertes'
+                },
+                services: {
+                    title: 'Nos Services',
+                    subtitle: 'Solutions complètes pour tous vos besoins créatifs et techniques',
+                    cards: [
+                        {
+                            title: 'Impression 3D et Modélisation',
+                            desc: 'Produits imprimés en 3D personnalisés, services de modélisation professionnels et collections saisonnières',
+                            icon: '🖨️',
+                            link: '3d-services.html',
+                            features: ['Produits Personnalisés', 'Modélisation Professionnelle', 'Collections Saisonnières', 'Galeries de Produits']
+                        },
+                        {
+                            title: 'Services TI',
+                            desc: 'Consultation technologique experte, intégration de systèmes et assemblage d\'ordinateurs personnalisés',
+                            icon: '💻',
+                            link: 'it-services.html',
+                            features: ['Analyse d\'Affaires', 'Intégration de Systèmes', 'Consultation TI', 'Assemblage Personnalisé']
+                        }
+                    ]
+                },
+                about: {
+                    title: 'Pourquoi Choisir AFG Création?',
+                    points: [
+                        { icon: '⚡', title: 'Rapide et Fiable', desc: 'Délais d\'exécution rapides sans compromettre la qualité' },
+                        { icon: '🎨', title: 'Solutions Créatives', desc: 'Approches innovantes pour donner vie à votre vision' },
+                        { icon: '🔧', title: 'Équipe Experte', desc: 'Professionnels qualifiés en design 3D et technologie informatique' },
+                        { icon: '💎', title: 'Axé sur la Qualité', desc: 'Matériaux premium et technologie de pointe' }
+                    ]
+                },
+                cta: {
+                    title: 'Prêt à Commencer?',
+                    subtitle: 'Discutons de votre projet et donnons vie à vos idées',
+                    btn: 'Contactez-nous'
+                },
+                contact: {
+                    title: 'Contactez-nous',
+                    subtitle: 'Vous avez un projet en tête? Nous aimerions vous entendre!',
+                    form: {
+                        name: 'Votre Nom',
+                        email: 'Adresse Courriel',
+                        service: 'Sélectionnez le Service',
+                        services: ['Impression 3D', 'Modélisation 3D', 'Consultation TI', 'Assemblage d\'Ordinateur', 'Autre'],
+                        message: 'Parlez-nous de votre projet...',
+                        btn: 'Envoyer le Message'
+                    }
+                },
+                footer: {
+                    copyright: '© 2026 AFG Création. Tous droits réservés.',
+                    tagline: 'Transformer les idées en réalité grâce à l\'innovation et à la technologie'
+                }
+            }
+        };
+        
+        // Icons
+        const Globe = ({ size = 20 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+        );
+        
+        const Box = ({ size = 32 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+        );
+        
+        const ArrowRight = ({ size = 20 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        );
+
+        function HomePage() {
+            const [language, setLanguage] = useState('en');
+            const t = translations[language];
+
+            const toggleLanguage = () => {
+                setLanguage(language === 'en' ? 'fr' : 'en');
+            };
+            
+            const scrollToContact = () => {
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm shadow-lg z-50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-16">
+                                <div className="flex items-center space-x-2">
+                                    <Box size={32} />
+                                    <span className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                        AFG Création
+                                    </span>
+                                </div>
+                                
+                                <div className="flex items-center space-x-8">
+                                    <a href="#home" className="hover:text-purple-400 transition-colors hidden md:block">
+                                        {t.nav.home}
+                                    </a>
+                                    <a href="3d-services.html" className="hover:text-purple-400 transition-colors">
+                                        {t.nav.services3d}
+                                    </a>
+                                    <a href="it-services.html" className="hover:text-purple-400 transition-colors">
+                                        {t.nav.it}
+                                    </a>
+                                    <a href="#contact" className="hover:text-purple-400 transition-colors hidden md:block">
+                                        {t.nav.contact}
+                                    </a>
+                                    <button
+                                        onClick={toggleLanguage}
+                                        className="flex items-center space-x-1 bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded-lg transition-all"
+                                    >
+                                        <Globe size={18} />
+                                        <span className="font-semibold">{language === 'en' ? 'FR' : 'EN'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="home" className="pt-32 pb-20 px-4 min-h-screen flex items-center">
+                        <div className="max-w-7xl mx-auto text-center w-full">
+                            <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent leading-tight pb-4">
+                                {t.hero.title}
+                            </h1>
+                            <p className="text-2xl md:text-3xl font-semibold text-purple-300 mb-4">
+                                {t.hero.subtitle}
+                            </p>
+                            <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                                {t.hero.description}
+                            </p>
+                            <div className="flex flex-wrap justify-center gap-4">
+                                <a
+                                    href="3d-services.html"
+                                    className="bg-purple-600 hover:bg-purple-700 px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 flex items-center space-x-2"
+                                >
+                                    <span>{t.nav.services3d}</span>
+                                    <ArrowRight size={20} />
+                                </a>
+                                <a
+                                    href="it-services.html"
+                                    className="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 flex items-center space-x-2"
+                                >
+                                    <span>{t.nav.it}</span>
+                                    <ArrowRight size={20} />
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Services Section */}
+                    <section className="py-20 px-4 bg-slate-900/50">
+                        <div className="max-w-7xl mx-auto">
+                            <div className="text-center mb-16">
+                                <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.services.title}</h2>
+                                <p className="text-xl text-gray-300">{t.services.subtitle}</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                                {t.services.cards.map((card, idx) => (
+                                    <a
+                                        key={idx}
+                                        href={card.link}
+                                        className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 border-2 border-purple-500/30 hover:border-purple-500 group"
+                                    >
+                                        <div className="text-6xl mb-6 text-center">{card.icon}</div>
+                                        <h3 className="text-3xl font-bold mb-4 text-center group-hover:text-purple-300 transition-colors">
+                                            {card.title}
+                                        </h3>
+                                        <p className="text-gray-400 mb-6 text-center">{card.desc}</p>
+                                        <ul className="space-y-2">
+                                            {card.features.map((feature, fIdx) => (
+                                                <li key={fIdx} className="flex items-center text-gray-300">
+                                                    <span className="text-purple-400 mr-2">✓</span>
+                                                    {feature}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <div className="mt-6 text-center">
+                                            <span className="text-purple-400 group-hover:text-purple-300 font-semibold inline-flex items-center space-x-2">
+                                                <span>{language === 'en' ? 'Learn More' : 'En Savoir Plus'}</span>
+                                                <ArrowRight size={18} />
+                                            </span>
+                                        </div>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* About/Why Section */}
+                    <section className="py-20 px-4">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center">{t.about.title}</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                                {t.about.points.map((point, idx) => (
+                                    <div key={idx} className="text-center">
+                                        <div className="text-5xl mb-4">{point.icon}</div>
+                                        <h3 className="text-xl font-bold mb-2 text-purple-300">{point.title}</h3>
+                                        <p className="text-gray-400">{point.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA Section */}
+                    <section className="py-20 px-4 bg-gradient-to-br from-purple-900/50 to-pink-900/50">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h2 className="text-4xl md:text-5xl font-bold mb-6">{t.cta.title}</h2>
+                            <p className="text-xl text-gray-300 mb-8">{t.cta.subtitle}</p>
+                            <button
+                                onClick={scrollToContact}
+                                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-10 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105"
+                            >
+                                {t.cta.btn}
+                            </button>
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section id="contact" className="py-20 px-4">
+                        <div className="max-w-3xl mx-auto">
+                            <div className="text-center mb-12">
+                                <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.contact.title}</h2>
+                                <p className="text-xl text-gray-300">{t.contact.subtitle}</p>
+                            </div>
+                            
+                            <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-xl shadow-2xl">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <input
+                                        type="text"
+                                        placeholder={t.contact.form.name}
+                                        className="bg-slate-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                    />
+                                    <input
+                                        type="email"
+                                        placeholder={t.contact.form.email}
+                                        className="bg-slate-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                    />
+                                </div>
+                                <select className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option>{t.contact.form.service}</option>
+                                    {t.contact.form.services.map((service, idx) => (
+                                        <option key={idx}>{service}</option>
+                                    ))}
+                                </select>
+                                <textarea
+                                    placeholder={t.contact.form.message}
+                                    rows="5"
+                                    className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                ></textarea>
+                                <button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105">
+                                    {t.contact.form.btn}
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="bg-slate-950 py-8 px-4 border-t border-slate-800">
+                        <div className="max-w-7xl mx-auto text-center text-gray-400">
+                            <p className="mb-2">{t.footer.copyright}</p>
+                            <p className="text-sm">{t.footer.tagline}</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<HomePage />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Services - AFG Création</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #a855f7;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Translations
+        const translations = {
+            en: {
+                nav: {
+                    home: 'Back to Home',
+                    products: '3d-products',
+                    modeling: 'modeling',
+                    contact: 'contact'
+                },
+                hero: {
+                    title: '3D Printing & Modeling Services',
+                    subtitle: 'Premium 3D printing and professional modeling services'
+                },
+                products: {
+                    title: '3D Printed Products',
+                    subtitle: 'High-quality custom items for every need',
+                    items: [
+                        { name: 'Custom Keychains', desc: 'Personalized designs in various shapes', icon: '🔑' },
+                        { name: 'Decorative Coasters', desc: 'Unique patterns and custom themes', icon: '☕' },
+                        { name: 'LED Light Boxes', desc: 'Illuminated art and signage', icon: '💡', highlight: true },
+                        { name: 'Phone Stands', desc: 'Ergonomic and stylish holders', icon: '📱' },
+                        { name: 'Desk Organizers', desc: 'Custom storage solutions', icon: '📋' },
+                        { name: 'Figurines & Models', desc: 'Custom characters and designs', icon: '🎭' }
+                    ],
+                    highlight: 'Custom designs available - see 3D Modeling',
+                    footer: 'And much more! Every item can be customized to your needs.',
+                    seasonal: {
+                        title: 'Seasonal Collections',
+                        subtitle: 'Limited edition designs for special occasions',
+                        items: [
+                            { name: 'Winter Wonderland', desc: 'Festive holiday ornaments and decorations', icon: '❄️', season: 'Winter' },
+                            { name: 'Spring Bloom', desc: 'Floral designs and garden accessories', icon: '🌸', season: 'Spring' },
+                            { name: 'Summer Vibes', desc: 'Beach-themed items and outdoor decor', icon: '🌞', season: 'Summer' },
+                            { name: 'Autumn Harvest', desc: 'Fall decorations and cozy accessories', icon: '🍂', season: 'Fall' },
+                            { name: 'Valentine\'s Special', desc: 'Romantic gifts and custom heart designs', icon: '💝', season: 'Valentine\'s' },
+                            { name: 'Halloween Collection', desc: 'Spooky decorations and themed items', icon: '🎃', season: 'Halloween' }
+                        ]
+                    }
+                },
+                modeling: {
+                    title: '3D Modeling Services',
+                    subtitle: 'Professional design and customization',
+                    services: [
+                        {
+                            title: 'Product Customization',
+                            desc: 'Personalize any item from our 3D store with your photos, logos, or themes. Perfect for custom lamps, coasters, and light boxes.',
+                            features: ['Photo engraving', 'Logo integration', 'Theme-based designs', 'Color customization']
+                        },
+                        {
+                            title: 'On-Demand Modeling',
+                            desc: 'Professional 3D modeling services for your unique projects and ideas.',
+                            features: ['Product prototyping', 'Architectural models', 'Character design', 'Technical CAD models']
+                        }
+                    ],
+                    customLights: {
+                        title: 'Custom Light Solutions',
+                        desc: 'Looking for custom LED light boxes, illuminated signs, or themed lamps? Our Product Customization service lets you transform any lighting item from our store with your own photos, artwork, or designs. Perfect for personalized gifts, business signage, or home décor.',
+                        btn: 'Request Custom Lighting'
+                    }
+                },
+                contact: {
+                    title: 'Let\'s Create Together',
+                    subtitle: 'Ready to bring your ideas to life? Get in touch with us for a quote or consultation.',
+                    form: {
+                        name: 'Your Name',
+                        email: 'Email Address',
+                        service: 'Select Service Type',
+                        services: [
+                            '3D Printed Products',
+                            '3D Modeling - Customization',
+                            '3D Modeling - On-Demand',
+                            'Custom Lighting',
+                            'Other'
+                        ],
+                        message: 'Tell us about your project...',
+                        btn: 'Send Message'
+                    }
+                },
+                footer: {
+                    copyright: '© 2026 AFG Création. All rights reserved.',
+                    tagline: 'Transforming ideas into reality through innovation and technology',
+                    backHome: 'Back to Main Site'
+                }
+            },
+            fr: {
+                nav: {
+                    home: 'Retour à l\'Accueil',
+                    products: 'produits-3d',
+                    modeling: 'modelisation',
+                    contact: 'contact'
+                },
+                hero: {
+                    title: 'Services d\'Impression 3D et Modélisation',
+                    subtitle: 'Impression 3D premium et services de modélisation professionnels'
+                },
+                products: {
+                    title: 'Produits Imprimés en 3D',
+                    subtitle: 'Articles personnalisés de haute qualité pour tous les besoins',
+                    items: [
+                        { name: 'Porte-clés Personnalisés', desc: 'Designs personnalisés en diverses formes', icon: '🔑' },
+                        { name: 'Sous-verres Décoratifs', desc: 'Motifs uniques et thèmes personnalisés', icon: '☕' },
+                        { name: 'Boîtes Lumineuses LED', desc: 'Art et enseignes illuminés', icon: '💡', highlight: true },
+                        { name: 'Supports de Téléphone', desc: 'Supports ergonomiques et élégants', icon: '📱' },
+                        { name: 'Organisateurs de Bureau', desc: 'Solutions de rangement personnalisées', icon: '📋' },
+                        { name: 'Figurines et Modèles', desc: 'Personnages et designs personnalisés', icon: '🎭' }
+                    ],
+                    highlight: 'Designs personnalisés disponibles - voir Modélisation 3D',
+                    footer: 'Et bien plus encore! Chaque article peut être personnalisé selon vos besoins.',
+                    seasonal: {
+                        title: 'Collections Saisonnières',
+                        subtitle: 'Designs en édition limitée pour occasions spéciales',
+                        items: [
+                            { name: 'Merveille d\'Hiver', desc: 'Ornements festifs et décorations de fêtes', icon: '❄️', season: 'Hiver' },
+                            { name: 'Floraison Printanière', desc: 'Designs floraux et accessoires de jardin', icon: '🌸', season: 'Printemps' },
+                            { name: 'Ambiance d\'Été', desc: 'Articles sur thème plage et décor extérieur', icon: '🌞', season: 'Été' },
+                            { name: 'Récolte d\'Automne', desc: 'Décorations d\'automne et accessoires douillets', icon: '🍂', season: 'Automne' },
+                            { name: 'Spécial Saint-Valentin', desc: 'Cadeaux romantiques et designs de cœur personnalisés', icon: '💝', season: 'Saint-Valentin' },
+                            { name: 'Collection Halloween', desc: 'Décorations effrayantes et articles thématiques', icon: '🎃', season: 'Halloween' }
+                        ]
+                    }
+                },
+                modeling: {
+                    title: 'Services de Modélisation 3D',
+                    subtitle: 'Conception et personnalisation professionnelles',
+                    services: [
+                        {
+                            title: 'Personnalisation de Produits',
+                            desc: 'Personnalisez n\'importe quel article de notre boutique 3D avec vos photos, logos ou thèmes. Parfait pour les lampes, sous-verres et boîtes lumineuses personnalisés.',
+                            features: ['Gravure de photos', 'Intégration de logo', 'Designs thématiques', 'Personnalisation des couleurs']
+                        },
+                        {
+                            title: 'Modélisation Sur Demande',
+                            desc: 'Services de modélisation 3D professionnels pour vos projets et idées uniques.',
+                            features: ['Prototypage de produits', 'Modèles architecturaux', 'Conception de personnages', 'Modèles CAO techniques']
+                        }
+                    ],
+                    customLights: {
+                        title: 'Solutions d\'Éclairage Personnalisées',
+                        desc: 'Vous cherchez des boîtes lumineuses LED personnalisées, des enseignes illuminées ou des lampes thématiques? Notre service de Personnalisation de Produits vous permet de transformer n\'importe quel article d\'éclairage de notre boutique avec vos propres photos, œuvres d\'art ou designs. Parfait pour des cadeaux personnalisés, de la signalisation d\'entreprise ou de la décoration intérieure.',
+                        btn: 'Demander un Éclairage Personnalisé'
+                    }
+                },
+                contact: {
+                    title: 'Créons Ensemble',
+                    subtitle: 'Prêt à donner vie à vos idées? Contactez-nous pour un devis ou une consultation.',
+                    form: {
+                        name: 'Votre Nom',
+                        email: 'Adresse Courriel',
+                        service: 'Sélectionnez le Type de Service',
+                        services: [
+                            'Produits Imprimés en 3D',
+                            'Modélisation 3D - Personnalisation',
+                            'Modélisation 3D - Sur Demande',
+                            'Éclairage Personnalisé',
+                            'Autre'
+                        ],
+                        message: 'Parlez-nous de votre projet...',
+                        btn: 'Envoyer le Message'
+                    }
+                },
+                footer: {
+                    copyright: '© 2026 AFG Création. Tous droits réservés.',
+                    tagline: 'Transformer les idées en réalité grâce à l\'innovation et à la technologie',
+                    backHome: 'Retour au Site Principal'
+                }
+            }
+        };
+        
+        // Icons
+        const Box = ({ size = 24 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+        );
+        
+        const Lightbulb = ({ size = 24 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+            </svg>
+        );
+        
+        const ShoppingCart = ({ size = 24 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        );
+        
+        const Sparkles = ({ size = 24 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M17 19h4"></path>
+            </svg>
+        );
+        
+        const Globe = ({ size = 20 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+        );
+        
+        const ChevronLeft = ({ size = 24 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        );
+        
+        const ChevronRight = ({ size = 24 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        );
+
+        function Website() {
+            const [activeSection, setActiveSection] = useState('products');
+            const [language, setLanguage] = useState('en');
+            const [currentSlide, setCurrentSlide] = useState(0);
+            
+            const t = translations[language];
+            const seasonalItems = t.products.seasonal.items;
+            
+            useEffect(() => {
+                const timer = setInterval(() => {
+                    setCurrentSlide((prev) => (prev + 1) % seasonalItems.length);
+                }, 5000);
+                
+                return () => clearInterval(timer);
+            }, [seasonalItems.length]);
+            
+            const nextSlide = () => {
+                setCurrentSlide((prev) => (prev + 1) % seasonalItems.length);
+            };
+            
+            const prevSlide = () => {
+                setCurrentSlide((prev) => (prev - 1 + seasonalItems.length) % seasonalItems.length);
+            };
+            
+            const goToSlide = (index) => {
+                setCurrentSlide(index);
+            };
+
+            const scrollToSection = (sectionId) => {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    setActiveSection(sectionId);
+                }
+            };
+            
+            const scrollToGallery = (galleryId) => {
+                const element = document.getElementById(galleryId);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            };
+            
+            const toggleLanguage = () => {
+                setLanguage(language === 'en' ? 'fr' : 'en');
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm shadow-lg z-50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-16">
+                                <div className="flex items-center space-x-2">
+                                    <Box size={32} />
+                                    <span className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                        AFG Création - 3D
+                                    </span>
+                                </div>
+                                
+                                <div className="flex items-center space-x-6">
+                                    <a href="index.html" className="hover:text-purple-400 transition-colors">
+                                        {t.nav.home}
+                                    </a>
+                                    <button
+                                        onClick={() => scrollToSection(t.nav.products)}
+                                        className={`hover:text-purple-400 transition-colors capitalize hidden md:block ${
+                                            activeSection === t.nav.products ? 'text-purple-400' : ''
+                                        }`}
+                                    >
+                                        {t.nav.products.replace('-', ' ')}
+                                    </button>
+                                    <button
+                                        onClick={() => scrollToSection(t.nav.modeling)}
+                                        className={`hover:text-purple-400 transition-colors capitalize hidden md:block ${
+                                            activeSection === t.nav.modeling ? 'text-purple-400' : ''
+                                        }`}
+                                    >
+                                        {t.nav.modeling}
+                                    </button>
+                                    <button
+                                        onClick={() => scrollToSection(t.nav.contact)}
+                                        className="hover:text-purple-400 transition-colors hidden md:block"
+                                    >
+                                        {t.nav.contact}
+                                    </button>
+                                    <button
+                                        onClick={toggleLanguage}
+                                        className="flex items-center space-x-1 bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded-lg transition-all"
+                                    >
+                                        <Globe size={18} />
+                                        <span className="font-semibold">{language === 'en' ? 'FR' : 'EN'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section className="pt-32 pb-20 px-4">
+                        <div className="max-w-7xl mx-auto text-center">
+                            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent leading-tight pb-4">
+                                {t.hero.title}
+                            </h1>
+                            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                                {t.hero.subtitle}
+                            </p>
+                        </div>
+                    </section>
+
+                    {/* 3D Products Section */}
+                    <section id={t.nav.products} className="py-20 px-4 bg-slate-900/50">
+                        <div className="max-w-7xl mx-auto">
+                            <div className="text-center mb-16">
+                                <div className="flex justify-center mb-4">
+                                    <ShoppingCart size={48} />
+                                </div>
+                                <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.products.title}</h2>
+                                <p className="text-xl text-gray-300">{t.products.subtitle}</p>
+                            </div>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {t.products.items.map((product, idx) => {
+                                    let galleryId = null;
+                                    if (idx === 0) galleryId = 'keychain-gallery';
+                                    if (idx === 1) galleryId = 'coaster-gallery';
+                                    if (idx === 2) galleryId = 'lightbox-gallery';
+                                    
+                                    return (
+                                        <div
+                                            key={idx}
+                                            onClick={() => galleryId && scrollToGallery(galleryId)}
+                                            className={`bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 ${
+                                                product.highlight ? 'ring-2 ring-purple-400' : ''
+                                            } ${galleryId ? 'cursor-pointer' : ''}`}
+                                        >
+                                            <div className="text-5xl mb-4">{product.icon}</div>
+                                            <h3 className="text-2xl font-bold mb-2">{product.name}</h3>
+                                            <p className="text-gray-400">{product.desc}</p>
+                                            {product.highlight && (
+                                                <div className="mt-4 flex items-center text-purple-400">
+                                                    <Sparkles size={16} />
+                                                    <span className="text-sm font-semibold ml-2">
+                                                        {t.products.highlight}
+                                                    </span>
+                                                </div>
+                                            )}
+                                            {galleryId && (
+                                                <div className="mt-4 text-sm text-purple-300 font-semibold">
+                                                    {language === 'en' ? '👁️ Click to view gallery' : '👁️ Cliquez pour voir la galerie'}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="mt-12 text-center">
+                                <p className="text-lg text-gray-300 mb-4">{t.products.footer}</p>
+                            </div>
+
+                            {/* Seasonal Products Slideshow */}
+                            <div className="mt-20 mb-20">
+                                <div className="text-center mb-12">
+                                    <div className="inline-block bg-gradient-to-r from-yellow-400 to-pink-500 text-white px-4 py-1 rounded-full text-sm font-bold mb-4">
+                                        ✨ {language === 'en' ? 'FEATURED' : 'EN VEDETTE'} ✨
+                                    </div>
+                                    <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.products.seasonal.title}</h2>
+                                    <p className="text-xl text-gray-300">{t.products.seasonal.subtitle}</p>
+                                </div>
+
+                                <div className="relative">
+                                    <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl overflow-hidden border-2 border-purple-500/50">
+                                        <div className="grid md:grid-cols-2 gap-8 p-8 md:p-12">
+                                            <div className="relative aspect-square bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-xl flex items-center justify-center border-2 border-purple-500/30">
+                                                <div className="text-center">
+                                                    <div className="text-8xl mb-4">{seasonalItems[currentSlide].icon}</div>
+                                                    <p className="text-sm text-gray-400">{language === 'en' ? 'Product Photo' : 'Photo du Produit'}</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-col justify-center">
+                                                <div className="inline-block bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold mb-4 self-start">
+                                                    {seasonalItems[currentSlide].season}
+                                                </div>
+                                                <h3 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+                                                    {seasonalItems[currentSlide].name}
+                                                </h3>
+                                                <p className="text-xl text-gray-300 mb-8">
+                                                    {seasonalItems[currentSlide].desc}
+                                                </p>
+                                                <button
+                                                    onClick={() => scrollToSection(t.nav.contact)}
+                                                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-3 rounded-lg font-semibold transition-all transform hover:scale-105 self-start"
+                                                >
+                                                    {language === 'en' ? 'Order Now' : 'Commander Maintenant'}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        onClick={prevSlide}
+                                        className="absolute left-4 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-purple-600 p-3 rounded-full transition-all transform hover:scale-110"
+                                    >
+                                        <ChevronLeft size={24} />
+                                    </button>
+                                    <button
+                                        onClick={nextSlide}
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-purple-600 p-3 rounded-full transition-all transform hover:scale-110"
+                                    >
+                                        <ChevronRight size={24} />
+                                    </button>
+
+                                    <div className="flex justify-center gap-2 mt-6">
+                                        {seasonalItems.map((_, index) => (
+                                            <button
+                                                key={index}
+                                                onClick={() => goToSlide(index)}
+                                                className={`w-3 h-3 rounded-full transition-all ${
+                                                    currentSlide === index
+                                                        ? 'bg-purple-500 w-8'
+                                                        : 'bg-gray-600 hover:bg-gray-500'
+                                                }`}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="mt-16">
+                                    <h3 className="text-2xl font-bold text-center mb-8">
+                                        {language === 'en' ? 'All Seasonal Collections' : 'Toutes les Collections Saisonnières'}
+                                    </h3>
+                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                                        {seasonalItems.map((item, idx) => (
+                                            <button
+                                                key={idx}
+                                                onClick={() => goToSlide(idx)}
+                                                className={`bg-gradient-to-br from-slate-800 to-slate-900 p-4 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105 ${
+                                                    currentSlide === idx ? 'ring-2 ring-purple-500' : ''
+                                                }`}
+                                            >
+                                                <div className="text-4xl mb-2">{item.icon}</div>
+                                                <p className="text-sm font-semibold">{item.season}</p>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Product Photo Galleries */}
+                            <div className="mt-20 space-y-16">
+                                <div id="keychain-gallery" className="scroll-mt-20">
+                                    <h3 className="text-3xl font-bold mb-2 text-center">🔑 {language === 'en' ? 'Custom Keychains Gallery' : 'Galerie de Porte-clés Personnalisés'}</h3>
+                                    <p className="text-gray-400 text-center mb-8">{language === 'en' ? 'Explore our unique keychain designs' : 'Découvrez nos designs de porte-clés uniques'}</p>
+                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                        {[1, 2, 3, 4].map((item) => (
+                                            <div key={item} className="aspect-square bg-gradient-to-br from-slate-700 to-slate-800 rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center justify-center border-2 border-purple-500/30">
+                                                <div className="text-center">
+                                                    <div className="text-5xl mb-2">🔑</div>
+                                                    <p className="text-sm text-gray-400">{language === 'en' ? 'Photo' : 'Photo'} {item}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div id="coaster-gallery" className="scroll-mt-20">
+                                    <h3 className="text-3xl font-bold mb-2 text-center">☕ {language === 'en' ? 'Decorative Coasters Gallery' : 'Galerie de Sous-verres Décoratifs'}</h3>
+                                    <p className="text-gray-400 text-center mb-8">{language === 'en' ? 'Beautiful and functional coaster designs' : 'Designs de sous-verres beaux et fonctionnels'}</p>
+                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                        {[1, 2, 3, 4].map((item) => (
+                                            <div key={item} className="aspect-square bg-gradient-to-br from-slate-700 to-slate-800 rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center justify-center border-2 border-purple-500/30">
+                                                <div className="text-center">
+                                                    <div className="text-5xl mb-2">☕</div>
+                                                    <p className="text-sm text-gray-400">{language === 'en' ? 'Photo' : 'Photo'} {item}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div id="lightbox-gallery" className="scroll-mt-20">
+                                    <h3 className="text-3xl font-bold mb-2 text-center">💡 {language === 'en' ? 'LED Light Boxes Gallery' : 'Galerie de Boîtes Lumineuses LED'}</h3>
+                                    <p className="text-gray-400 text-center mb-8">{language === 'en' ? 'Stunning illuminated designs for every space' : 'Designs illuminés époustouflants pour chaque espace'}</p>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                        {[1, 2, 3].map((item) => (
+                                            <div key={item} className="aspect-video bg-gradient-to-br from-yellow-900/20 to-orange-900/20 rounded-lg shadow-lg hover:shadow-2xl transition-all hover:scale-105 flex items-center justify-center border-2 border-yellow-500/30">
+                                                <div className="text-center">
+                                                    <div className="text-6xl mb-2">💡</div>
+                                                    <p className="text-sm text-gray-400">{language === 'en' ? 'Photo' : 'Photo'} {item}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 3D Modeling Services */}
+                    <section id={t.nav.modeling} className="py-20 px-4">
+                        <div className="max-w-7xl mx-auto">
+                            <div className="text-center mb-16">
+                                <div className="flex justify-center mb-4">
+                                    <Box size={48} />
+                                </div>
+                                <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.modeling.title}</h2>
+                                <p className="text-xl text-gray-300">{t.modeling.subtitle}</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                {t.modeling.services.map((service, idx) => (
+                                    <div
+                                        key={idx}
+                                        className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 p-8 rounded-xl shadow-xl border border-purple-500/30"
+                                    >
+                                        <h3 className="text-3xl font-bold mb-4 text-purple-300">{service.title}</h3>
+                                        <p className="text-gray-300 mb-6">{service.desc}</p>
+                                        <ul className="space-y-3">
+                                            {service.features.map((feature, fIdx) => (
+                                                <li key={fIdx} className="flex items-center">
+                                                    <span className="text-purple-400 mr-3">✓</span>
+                                                    <span>{feature}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="mt-12 bg-gradient-to-r from-yellow-900/30 to-orange-900/30 p-8 rounded-xl border-2 border-yellow-500/50">
+                                <div className="flex items-start space-x-4">
+                                    <div className="flex-shrink-0">
+                                        <Lightbulb size={40} />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-bold mb-2 text-yellow-300">{t.modeling.customLights.title}</h3>
+                                        <p className="text-gray-300 mb-4">
+                                            {t.modeling.customLights.desc}
+                                        </p>
+                                        <button
+                                            onClick={() => scrollToSection(t.nav.contact)}
+                                            className="bg-yellow-500 hover:bg-yellow-600 text-black px-6 py-2 rounded-lg font-semibold transition-all"
+                                        >
+                                            {t.modeling.customLights.btn}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section id={t.nav.contact} className="py-20 px-4 bg-slate-900/50">
+                        <div className="max-w-3xl mx-auto text-center">
+                            <h2 className="text-4xl md:text-5xl font-bold mb-6">{t.contact.title}</h2>
+                            <p className="text-xl text-gray-300 mb-8">
+                                {t.contact.subtitle}
+                            </p>
+                            
+                            <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-xl shadow-2xl">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <input
+                                        type="text"
+                                        placeholder={t.contact.form.name}
+                                        className="bg-slate-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                    />
+                                    <input
+                                        type="email"
+                                        placeholder={t.contact.form.email}
+                                        className="bg-slate-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                    />
+                                </div>
+                                <select className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option>{t.contact.form.service}</option>
+                                    {t.contact.form.services.map((service, idx) => (
+                                        <option key={idx}>{service}</option>
+                                    ))}
+                                </select>
+                                <textarea
+                                    placeholder={t.contact.form.message}
+                                    rows="5"
+                                    className="w-full bg-slate-700 text-white px-4 py-3 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                ></textarea>
+                                <button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105">
+                                    {t.contact.form.btn}
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="bg-slate-950 py-8 px-4 border-t border-slate-800">
+                        <div className="max-w-7xl mx-auto text-center text-gray-400">
+                            <p className="mb-2">{t.footer.copyright}</p>
+                            <p className="text-sm mb-2">{t.footer.tagline}</p>
+                            <a href="index.html" className="text-purple-400 hover:text-purple-300 transition-colors">
+                                ← {t.footer.backHome}
+                            </a>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Website />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Services - AFG Création</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #a855f7;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        
+        // Translations
+        const translations = {
+            en: {
+                nav: {
+                    home: 'Back to Home',
+                    contact: 'Contact'
+                },
+                hero: {
+                    title: 'IT Services & Consultation',
+                    subtitle: 'Expert technology solutions tailored to your business needs'
+                },
+                services: {
+                    title: 'Our IT Services',
+                    subtitle: 'Comprehensive technology solutions for businesses of all sizes',
+                    items: [
+                        { 
+                            name: 'Business Analysis', 
+                            desc: 'Strategic IT consulting to align technology with your business goals. We analyze your current systems and recommend optimized solutions.',
+                            icon: '📊',
+                            features: ['Process optimization', 'Technology roadmap', 'Cost analysis', 'Risk assessment']
+                        },
+                        { 
+                            name: 'System Integration', 
+                            desc: 'Seamless integration of your existing systems and new technologies to create a unified, efficient workflow.',
+                            icon: '🔗',
+                            features: ['API development', 'Database integration', 'Cloud migration', 'Legacy system modernization']
+                        },
+                        { 
+                            name: 'Custom Computer Builds', 
+                            desc: 'High-performance workstations and gaming PCs built to your exact specifications with premium components.',
+                            icon: '🖥️',
+                            features: ['Gaming rigs', 'Workstation builds', 'Server setup', 'Component selection']
+                        },
+                        { 
+                            name: 'IT Consultation', 
+                            desc: 'Expert advice on technology decisions, software selection, and IT infrastructure planning.',
+                            icon: '💼',
+                            features: ['Technology assessment', 'Vendor selection', 'Software recommendations', 'Digital transformation']
+                        },
+                        { 
+                            name: 'Network Setup', 
+                            desc: 'Secure and efficient network infrastructure design and implementation for your business.',
+                            icon: '🌐',
+                            features: ['Network design', 'WiFi setup', 'Security configuration', 'VPN setup']
+                        },
+                        { 
+                            name: 'Software Solutions', 
+                            desc: 'Custom software development and automation tools to streamline your business processes.',
+                            icon: '⚙️',
+                            features: ['Custom applications', 'Workflow automation', 'Data management', 'System monitoring']
+                        }
+                    ]
+                },
+                expertise: {
+                    title: 'Our Expertise',
+                    subtitle: 'Technologies and platforms we work with',
+                    categories: [
+                        {
+                            name: 'Operating Systems',
+                            items: ['Windows Server', 'Linux/Ubuntu', 'macOS', 'Virtualization']
+                        },
+                        {
+                            name: 'Cloud Platforms',
+                            items: ['Microsoft Azure', 'AWS', 'Google Cloud', 'Hybrid Solutions']
+                        },
+                        {
+                            name: 'Programming',
+                            items: ['Python', 'JavaScript', 'C#/.NET', 'SQL']
+                        },
+                        {
+                            name: 'Business Tools',
+                            items: ['Microsoft 365', 'ERP Systems', 'CRM Solutions', 'Project Management']
+                        }
+                    ]
+                },
+                process: {
+                    title: 'Our Process',
+                    subtitle: 'How we work with you',
+                    steps: [
+                        { num: '1', title: 'Discovery', desc: 'We meet to understand your needs, challenges, and goals' },
+                        { num: '2', title: 'Analysis', desc: 'We assess your current systems and identify opportunities' },
+                        { num: '3', title: 'Proposal', desc: 'We present tailored solutions with clear timelines and costs' },
+                        { num: '4', title: 'Implementation', desc: 'We execute the plan with minimal disruption to your business' },
+                        { num: '5', title: 'Support', desc: 'We provide ongoing support and optimization' }
+                    ]
+                },
+                cta: {
+                    title: 'Ready to Transform Your IT Infrastructure?',
+                    subtitle: 'Let\'s discuss how we can help your business thrive with the right technology solutions.',
+                    btn: 'Schedule a Consultation'
+                },
+                footer: {
+                    copyright: '© 2026 AFG Création. All rights reserved.',
+                    backHome: 'Back to Main Site'
+                }
+            },
+            fr: {
+                nav: {
+                    home: 'Retour à l\'Accueil',
+                    contact: 'Contact'
+                },
+                hero: {
+                    title: 'Services TI et Consultation',
+                    subtitle: 'Solutions technologiques expertes adaptées aux besoins de votre entreprise'
+                },
+                services: {
+                    title: 'Nos Services TI',
+                    subtitle: 'Solutions technologiques complètes pour entreprises de toutes tailles',
+                    items: [
+                        { 
+                            name: 'Analyse d\'Affaires', 
+                            desc: 'Consultation stratégique en TI pour harmoniser la technologie avec vos objectifs d\'affaires. Nous analysons vos systèmes actuels et recommandons des solutions optimisées.',
+                            icon: '📊',
+                            features: ['Optimisation des processus', 'Feuille de route technologique', 'Analyse des coûts', 'Évaluation des risques']
+                        },
+                        { 
+                            name: 'Intégration de Systèmes', 
+                            desc: 'Intégration transparente de vos systèmes existants et des nouvelles technologies pour créer un flux de travail unifié et efficace.',
+                            icon: '🔗',
+                            features: ['Développement d\'API', 'Intégration de bases de données', 'Migration vers le cloud', 'Modernisation des systèmes existants']
+                        },
+                        { 
+                            name: 'Assemblage d\'Ordinateurs Personnalisés', 
+                            desc: 'Stations de travail et PC de jeu haute performance construits selon vos spécifications exactes avec des composants premium.',
+                            icon: '🖥️',
+                            features: ['PC de jeu', 'Stations de travail', 'Configuration de serveurs', 'Sélection de composants']
+                        },
+                        { 
+                            name: 'Consultation TI', 
+                            desc: 'Conseils d\'experts sur les décisions technologiques, la sélection de logiciels et la planification d\'infrastructure TI.',
+                            icon: '💼',
+                            features: ['Évaluation technologique', 'Sélection de fournisseurs', 'Recommandations logicielles', 'Transformation numérique']
+                        },
+                        { 
+                            name: 'Configuration Réseau', 
+                            desc: 'Conception et mise en œuvre d\'une infrastructure réseau sécurisée et efficace pour votre entreprise.',
+                            icon: '🌐',
+                            features: ['Conception de réseaux', 'Configuration WiFi', 'Configuration de sécurité', 'Configuration VPN']
+                        },
+                        { 
+                            name: 'Solutions Logicielles', 
+                            desc: 'Développement de logiciels personnalisés et outils d\'automatisation pour rationaliser vos processus d\'affaires.',
+                            icon: '⚙️',
+                            features: ['Applications personnalisées', 'Automatisation du flux de travail', 'Gestion des données', 'Surveillance des systèmes']
+                        }
+                    ]
+                },
+                expertise: {
+                    title: 'Notre Expertise',
+                    subtitle: 'Technologies et plateformes avec lesquelles nous travaillons',
+                    categories: [
+                        {
+                            name: 'Systèmes d\'Exploitation',
+                            items: ['Windows Server', 'Linux/Ubuntu', 'macOS', 'Virtualisation']
+                        },
+                        {
+                            name: 'Plateformes Cloud',
+                            items: ['Microsoft Azure', 'AWS', 'Google Cloud', 'Solutions Hybrides']
+                        },
+                        {
+                            name: 'Programmation',
+                            items: ['Python', 'JavaScript', 'C#/.NET', 'SQL']
+                        },
+                        {
+                            name: 'Outils d\'Affaires',
+                            items: ['Microsoft 365', 'Systèmes ERP', 'Solutions CRM', 'Gestion de Projet']
+                        }
+                    ]
+                },
+                process: {
+                    title: 'Notre Processus',
+                    subtitle: 'Comment nous travaillons avec vous',
+                    steps: [
+                        { num: '1', title: 'Découverte', desc: 'Nous vous rencontrons pour comprendre vos besoins, défis et objectifs' },
+                        { num: '2', title: 'Analyse', desc: 'Nous évaluons vos systèmes actuels et identifions les opportunités' },
+                        { num: '3', title: 'Proposition', desc: 'Nous présentons des solutions sur mesure avec des délais et coûts clairs' },
+                        { num: '4', title: 'Mise en Œuvre', desc: 'Nous exécutons le plan avec un minimum de perturbation pour votre entreprise' },
+                        { num: '5', title: 'Support', desc: 'Nous fournissons un support continu et une optimisation' }
+                    ]
+                },
+                cta: {
+                    title: 'Prêt à Transformer Votre Infrastructure TI?',
+                    subtitle: 'Discutons de la façon dont nous pouvons aider votre entreprise à prospérer avec les bonnes solutions technologiques.',
+                    btn: 'Planifier une Consultation'
+                },
+                footer: {
+                    copyright: '© 2026 AFG Création. Tous droits réservés.',
+                    backHome: 'Retour au Site Principal'
+                }
+            }
+        };
+        
+        // Icons
+        const Globe = ({ size = 20 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+        );
+        
+        const Box = ({ size = 32 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+        );
+
+        function ITServicesPage() {
+            const [language, setLanguage] = useState('en');
+            const t = translations[language];
+
+            const toggleLanguage = () => {
+                setLanguage(language === 'en' ? 'fr' : 'en');
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm shadow-lg z-50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-16">
+                                <div className="flex items-center space-x-2">
+                                    <Box size={32} />
+                                    <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                                        AFG Création - IT
+                                    </span>
+                                </div>
+                                
+                                <div className="flex items-center space-x-4">
+                                    <a href="index.html" className="hover:text-blue-400 transition-colors">
+                                        {t.nav.home}
+                                    </a>
+                                    <button
+                                        onClick={toggleLanguage}
+                                        className="flex items-center space-x-1 bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg transition-all"
+                                    >
+                                        <Globe size={18} />
+                                        <span className="font-semibold">{language === 'en' ? 'FR' : 'EN'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section className="pt-32 pb-20 px-4">
+                        <div className="max-w-7xl mx-auto text-center">
+                            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent leading-tight pb-4">
+                                {t.hero.title}
+                            </h1>
+                            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                                {t.hero.subtitle}
+                            </p>
+                        </div>
+                    </section>
+
+                    {/* Services Grid */}
+                    <section className="py-20 px-4 bg-slate-900/50">
+                        <div className="max-w-7xl mx-auto">
+                            <div className="text-center mb-16">
+                                <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.services.title}</h2>
+                                <p className="text-xl text-gray-300">{t.services.subtitle}</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {t.services.items.map((service, idx) => (
+                                    <div
+                                        key={idx}
+                                        className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all border border-slate-700 hover:border-blue-500"
+                                    >
+                                        <div className="text-5xl mb-4">{service.icon}</div>
+                                        <h3 className="text-2xl font-bold mb-3 text-blue-300">{service.name}</h3>
+                                        <p className="text-gray-400 mb-6">{service.desc}</p>
+                                        <ul className="space-y-2">
+                                            {service.features.map((feature, fIdx) => (
+                                                <li key={fIdx} className="flex items-center text-sm">
+                                                    <span className="text-blue-400 mr-2">✓</span>
+                                                    <span className="text-gray-300">{feature}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Expertise Section */}
+                    <section className="py-20 px-4">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="text-center mb-16">
+                                <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.expertise.title}</h2>
+                                <p className="text-xl text-gray-300">{t.expertise.subtitle}</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {t.expertise.categories.map((category, idx) => (
+                                    <div
+                                        key={idx}
+                                        className="bg-gradient-to-br from-blue-900/30 to-cyan-900/30 p-6 rounded-xl border border-blue-500/30"
+                                    >
+                                        <h3 className="text-xl font-bold mb-4 text-blue-300">{category.name}</h3>
+                                        <ul className="space-y-2">
+                                            {category.items.map((item, iIdx) => (
+                                                <li key={iIdx} className="text-gray-300 text-sm flex items-center">
+                                                    <span className="text-blue-400 mr-2">•</span>
+                                                    {item}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Process Section */}
+                    <section className="py-20 px-4 bg-slate-900/50">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="text-center mb-16">
+                                <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.process.title}</h2>
+                                <p className="text-xl text-gray-300">{t.process.subtitle}</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+                                {t.process.steps.map((step, idx) => (
+                                    <div key={idx} className="text-center">
+                                        <div className="bg-gradient-to-br from-blue-600 to-cyan-600 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                                            {step.num}
+                                        </div>
+                                        <h3 className="text-xl font-bold mb-2 text-blue-300">{step.title}</h3>
+                                        <p className="text-gray-400 text-sm">{step.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA Section */}
+                    <section className="py-20 px-4">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <div className="bg-gradient-to-br from-blue-900/50 to-cyan-900/50 p-12 rounded-2xl border-2 border-blue-500/50">
+                                <h2 className="text-4xl md:text-5xl font-bold mb-6">{t.cta.title}</h2>
+                                <p className="text-xl text-gray-300 mb-8">
+                                    {t.cta.subtitle}
+                                </p>
+                                <a
+                                    href="index.html#contact"
+                                    className="inline-block bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105"
+                                >
+                                    {t.cta.btn}
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="bg-slate-950 py-8 px-4 border-t border-slate-800">
+                        <div className="max-w-7xl mx-auto text-center text-gray-400">
+                            <p className="mb-2">{t.footer.copyright}</p>
+                            <a href="index.html" className="text-blue-400 hover:text-blue-300 transition-colors">
+                                ← {t.footer.backHome}
+                            </a>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ITServicesPage />);
+    </script>
+</body>
+</html>
